@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Human Verification</title>
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+
+    <h1>Human Verification Test</h1>
+
+    <form id="verificationForm">
+
+        <div
+            class="g-recaptcha"
+            data-sitekey="YOUR_SITE_KEY">
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Verify Human
+        </button>
+    </form>
+
+    <script>
+        document
+            .getElementById('verificationForm')
+            .addEventListener('submit', async (e) => {
+
+                e.preventDefault();
+
+                const token = grecaptcha.getResponse();
+
+                if (!token) {
+                    alert('Please complete CAPTCHA');
+                    return;
+                }
+
+                const response = await fetch(
+                    '/verify-human',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            token
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                console.log(data);
+                alert(data.message);
+            });
+    </script>
+
+</body>
+</html>
